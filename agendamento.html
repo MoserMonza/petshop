@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agendamento | PetShop Amigo Fiel</title>
+  <link rel="stylesheet" href="vendor/bootstrap.min.css">
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="vendor/bootstrap.bundle.min.js" defer></script>
+  <script src="js/site.js" defer></script>
+  <script src="js/agendamento.js" defer></script>
+</head>
+<body>
+<a class="skip-link" href="#conteudo">Ir para o conteúdo</a>
+<header>
+  <div class="topbar"><div class="container d-flex flex-wrap justify-content-between gap-2"><span>Rua das Flores, 123 – Centro · Atendimento fictício</span><span id="relogio" aria-label="Data e hora local"></span></div></div>
+  <nav class="navbar navbar-expand-lg" aria-label="Navegação principal">
+    <div class="container">
+      <a class="navbar-brand" href="index.html"><span class="marca" aria-hidden="true">🐾</span> Amigo Fiel<span class="brand-small">PETSHOP</span></a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir ou fechar menu"><span class="navbar-toggler-icon"></span></button>
+      <div class="collapse navbar-collapse" id="menu"><ul class="navbar-nav ms-auto gap-lg-2"><li class="nav-item"><a class="nav-link" href="index.html">Início</a></li>
+<li class="nav-item"><a class="nav-link" href="produtos.html">Produtos</a></li>
+<li class="nav-item"><a class="nav-link" href="servicos.html">Serviços</a></li>
+<li class="nav-item"><a class="nav-link active" href="agendamento.html" aria-current="page">Agendamento</a></li>
+<li class="nav-item"><a class="nav-link" href="contato.html">Contato</a></li>
+<li class="nav-item"><a class="nav-link" href="ajuda.html">Ajuda</a></li></ul></div>
+    </div>
+  </nav>
+</header>
+<!-- Conteúdo específico da página. -->
+<main id="conteudo" class="container py-4 py-lg-5" tabindex="-1">
+<p class="eyebrow">Cadastro e agendamento</p><h1>Agende o cuidado do seu pet</h1><p class="intro">Preencha os dados do tutor, do animal e do atendimento. Campos com * são obrigatórios.</p><div class="notice mb-4" id="privacidade"><strong>Ambiente acadêmico:</strong> use somente dados fictícios. O formulário não envia, não grava e não reserva horários reais; a confirmação é uma simulação local.</div><noscript><p class="notice">Ative o JavaScript para utilizar o agendamento demonstrativo.</p></noscript>
+<!-- Os fieldsets agrupam informações relacionadas para leitores de tela. -->
+<form id="form-agendamento" aria-describedby="privacidade" autocomplete="off">
+<fieldset class="form-panel"><legend>1. Dados do cliente</legend><div class="row g-3">
+<div class="col-md-8"><label for="nome" class="form-label">Nome completo *</label><input class="form-control" id="nome" name="nome" placeholder="Ex.: Maria da Silva" required maxlength="100"></div>
+<div class="col-md-4"><label for="cpf" class="form-label">CPF *</label><input class="form-control" id="cpf" name="cpf" inputmode="numeric" placeholder="000.000.000-00" required maxlength="14" aria-describedby="cpf-ajuda"><small id="cpf-ajuda">11 dígitos, com ou sem pontuação (dados fictícios).</small></div>
+<div class="col-md-4"><label for="sexo" class="form-label">Sexo (opcional)</label><select class="form-select" id="sexo" name="sexo"><option value="">Selecione</option><option>Feminino</option><option>Masculino</option><option>Outro</option><option>Prefiro não informar</option></select></div>
+<div class="col-md-4"><label for="telefone" class="form-label">Telefone *</label><input type="tel" class="form-control" id="telefone" name="telefone" placeholder="(51) 99999-0000" required maxlength="18"></div>
+<div class="col-md-4"><label for="email" class="form-label">E-mail *</label><input type="email" class="form-control" id="email" name="email" placeholder="tutor@example.com" required maxlength="120"></div>
+<div class="col-md-8"><label for="endereco" class="form-label">Endereço *</label><input class="form-control" id="endereco" name="endereco" placeholder="Rua, número e bairro" required maxlength="160"></div>
+<div class="col-md-4"><label for="cidade" class="form-label">Cidade *</label><input class="form-control" id="cidade" name="cidade" placeholder="Cidade – UF" required maxlength="100"></div>
+</div></fieldset>
+<fieldset class="form-panel"><legend>2. Dados do pet</legend><div class="row g-3"><div class="col-md-4"><label for="pet" class="form-label">Nome do pet *</label><input class="form-control" id="pet" name="pet" required maxlength="60" placeholder="Ex.: Luna"></div><div class="col-md-4"><label for="raca" class="form-label">Raça *</label><input class="form-control" id="raca" name="raca" required maxlength="60" placeholder="Ex.: Sem raça definida"></div><div class="col-md-4"><label for="idade" class="form-label">Idade em anos *</label><input type="number" class="form-control" id="idade" name="idade" min="0" max="40" step="1" required placeholder="0 para filhotes"></div><div class="col-md-6"><label for="especie" class="form-label">Espécie *</label><select class="form-select" id="especie" name="especie" required><option value="">Selecione</option><option>Cão</option><option>Gato</option></select></div><div class="col-md-6"><label for="observacoes" class="form-label">Observações (opcional)</label><textarea class="form-control" id="observacoes" name="observacoes" rows="2" maxlength="300" placeholder="Cuidados especiais"></textarea></div></div></fieldset>
+<fieldset class="form-panel"><legend>3. Serviço e horário</legend><div class="row g-3"><div class="col-md-6"><label for="servico" class="form-label">Serviço *</label><select class="form-select" id="servico" name="servico" required><option value="">Selecione</option><option value="banho">Banho — R$ 45,00</option><option value="tosa">Tosa (com banho) — R$ 70,00</option></select></div><div class="col-md-6" role="radiogroup" aria-labelledby="metodo-rotulo" aria-required="true"><p id="metodo-rotulo" class="form-label">Forma de atendimento *</p><div class="form-check"><input class="form-check-input" type="radio" name="metodo" id="local" value="local" required><label class="form-check-label" for="local">Entrega do pet no local</label></div><div class="form-check"><input class="form-check-input" type="radio" name="metodo" id="tele" value="tele" required><label class="form-check-label" for="tele">Tele-busca</label></div></div><div id="aviso-tele" class="col-12" hidden><p class="notice mb-0">A tele-busca utilizará o endereço informado no cadastro.</p></div><div class="col-md-6"><label for="data" class="form-label">Dia *</label><input class="form-control" id="data" name="data" type="date" required aria-describedby="horarios"></div><div class="col-md-6"><label for="hora" class="form-label">Horário *</label><input class="form-control" id="hora" name="hora" type="time" required step="1800" aria-describedby="horarios"></div><p id="horarios" class="small mb-0">Seg–sex: 8h às 18h; sábado: 8h às 16h. Último horário: 30 minutos antes do fechamento. Domingo fechado. Feriados não são verificados nesta simulação.</p></div><p class="estimate mt-3" aria-live="polite">Valor estimado: <strong id="estimativa">Selecione o serviço</strong></p></fieldset>
+<div class="form-check mb-3"><input class="form-check-input" type="checkbox" id="ciente" name="ciente" required><label class="form-check-label" for="ciente">Estou ciente de que este cadastro e agendamento são fictícios. *</label></div>
+<p id="erro" role="alert" class="error" hidden></p><div class="d-flex flex-wrap gap-2"><button id="enviar" class="btn btn-primary" type="submit" disabled>Confirmar simulação</button><button class="btn btn-outline-secondary" type="reset">Limpar formulário</button></div></form>
+<section id="confirmacao" class="callout mt-4" hidden tabindex="-1" aria-labelledby="titulo-confirmacao"><div><h2 id="titulo-confirmacao">Simulação concluída</h2><p id="resumo" class="mb-0" role="status"></p><p class="small mt-2 mb-0">Nenhum dado foi enviado ou salvo. Nenhum horário real foi reservado.</p></div></section>
+</main>
+<footer><div class="container py-4">
+  <div class="row g-3"><div class="col-md-6"><p class="footer-brand">PetShop Amigo Fiel</p><p>Rua das Flores, 123 – Centro<br>Telefone fictício: (00) 0000-0000<br><a href="mailto:contato@amigofiel.example">contato@amigofiel.example</a></p></div><div class="col-md-6"><nav aria-label="Navegação do rodapé"><a href="index.html">Início</a> · <a href="produtos.html">Produtos</a> · <a href="servicos.html">Serviços</a> · <a href="agendamento.html">Agendamento</a> · <a href="contato.html">Contato</a> · <a href="ajuda.html">Ajuda</a></nav><p class="mt-3">Projeto acadêmico · Fundamentos de Sistemas Web · Fase 2<br>Desenvolvido por Moser Valentini Anschau.</p></div></div>
+  <hr><p class="small mb-0">© 2026 PetShop Amigo Fiel. Produtos, preços, contato e agendamentos são fictícios. Imagens ilustrativas.</p>
+</div></footer>
+</body>
+</html>
